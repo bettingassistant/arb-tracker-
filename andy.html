@@ -1,0 +1,2045 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>ApexArb Studio — All-Leagues & Virtual Games 1X2 Engine</title>
+<style>
+  :root {
+    --bg-main: #090c12;
+    --bg-card: #121722;
+    --bg-card-hover: #171e2c;
+    --bg-input: #192130;
+    --border: #253045;
+    --accent: #00e599;
+    --accent-hover: #00c482;
+    --accent-dim: rgba(0, 229, 153, 0.12);
+    --blue: #38bdf8;
+    --gold: #f5b041;
+    --purple: #c084fc;
+    --danger: #ff4d4f;
+    --text-main: #f1f5f9;
+    --text-muted: #8b9bb4;
+    --radius: 14px;
+    --font-sans: 'Segoe UI', system-ui, -apple-system, sans-serif;
+    --font-mono: 'Consolas', 'Courier New', monospace;
+  }
+
+  * {
+    box-sizing: border-box;
+    margin: 0;
+    padding: 0;
+    -webkit-tap-highlight-color: rgba(0, 229, 153, 0.2);
+  }
+
+  body {
+    background-color: var(--bg-main);
+    color: var(--text-main);
+    font-family: var(--font-sans);
+    line-height: 1.5;
+    padding: 14px;
+    min-height: 100vh;
+  }
+
+  .container {
+    max-width: 1320px;
+    margin: 0 auto;
+  }
+
+  /* Header */
+  header {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    padding-bottom: 16px;
+    border-bottom: 1px solid var(--border);
+    margin-bottom: 18px;
+    flex-wrap: wrap;
+    gap: 12px;
+  }
+
+  .brand {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+  }
+
+  .brand-badge {
+    width: 42px;
+    height: 42px;
+    background: linear-gradient(135deg, var(--accent), var(--blue));
+    border-radius: 11px;
+    display: grid;
+    place-items: center;
+    font-weight: 900;
+    color: #090c12;
+    font-size: 1.05rem;
+    flex-shrink: 0;
+  }
+
+  .brand h1 {
+    font-size: 1.35rem;
+    font-weight: 700;
+  }
+
+  .brand span {
+    color: var(--accent);
+  }
+
+  .status-pill {
+    background: var(--bg-card);
+    border: 1px solid var(--border);
+    padding: 7px 13px;
+    border-radius: 99px;
+    font-size: 0.8rem;
+    color: var(--text-muted);
+    display: inline-flex;
+    align-items: center;
+    gap: 8px;
+  }
+
+  .dot {
+    width: 8px;
+    height: 8px;
+    border-radius: 50%;
+    background: var(--accent);
+    flex-shrink: 0;
+  }
+
+  /* Tabs */
+  .nav-tabs {
+    display: flex;
+    gap: 6px;
+    margin-bottom: 18px;
+    background: var(--bg-card);
+    padding: 6px;
+    border-radius: 12px;
+    border: 1px solid var(--border);
+    flex-wrap: wrap;
+  }
+
+  .tab-btn {
+    background: transparent;
+    color: var(--text-muted);
+    border: none;
+    padding: 10px 14px;
+    border-radius: 8px;
+    font-weight: 600;
+    font-size: 0.85rem;
+    cursor: pointer;
+    touch-action: manipulation;
+  }
+
+  .tab-btn.active {
+    background: var(--bg-input);
+    color: var(--accent);
+  }
+
+  /* Grid */
+  .grid-main {
+    display: grid;
+    grid-template-columns: 1.05fr 0.95fr;
+    gap: 20px;
+    margin-bottom: 22px;
+  }
+
+  @media (max-width: 960px) {
+    .grid-main {
+      grid-template-columns: 1fr;
+    }
+  }
+
+  /* Cards */
+  .card {
+    background: var(--bg-card);
+    border: 1px solid var(--border);
+    border-radius: var(--radius);
+    padding: 18px;
+    margin-bottom: 18px;
+  }
+
+  .card-header {
+    display: flex;
+    justify-content: space-between;
+    align-items: flex-start;
+    margin-bottom: 14px;
+    gap: 10px;
+    flex-wrap: wrap;
+  }
+
+  .card-title {
+    font-size: 0.95rem;
+    font-weight: 700;
+    text-transform: uppercase;
+    letter-spacing: 0.5px;
+  }
+
+  .card-sub {
+    font-size: 0.8rem;
+    color: var(--text-muted);
+    margin-top: 2px;
+  }
+
+  /* Form Elements */
+  .form-group {
+    margin-bottom: 13px;
+  }
+
+  .field-label {
+    display: flex;
+    justify-content: space-between;
+    font-size: 0.8rem;
+    color: var(--text-muted);
+    margin-bottom: 6px;
+    font-weight: 500;
+    gap: 8px;
+  }
+
+  input[type="text"],
+  input[type="number"],
+  input[type="password"],
+  select {
+    width: 100%;
+    background: var(--bg-input);
+    border: 1px solid var(--border);
+    color: var(--text-main);
+    padding: 10px 12px;
+    border-radius: 9px;
+    font-size: 0.92rem;
+    font-family: var(--font-mono);
+  }
+
+  select {
+    font-family: var(--font-sans);
+    min-height: 40px;
+  }
+
+  input:focus,
+  select:focus {
+    outline: none;
+    border-color: var(--accent);
+  }
+
+  input[type="range"] {
+    width: 100%;
+    accent-color: var(--accent);
+    margin-top: 8px;
+    height: 24px;
+  }
+
+  .row-3 {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 10px;
+  }
+
+  .row-2 {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 10px;
+  }
+
+  @media (max-width: 560px) {
+    .row-3,
+    .row-2 {
+      grid-template-columns: 1fr;
+    }
+  }
+
+  /* API Key Box */
+  .api-key-box {
+    background: var(--bg-input);
+    border: 1px solid var(--border);
+    border-radius: 10px;
+    padding: 10px;
+  }
+
+  .api-key-actions {
+    display: flex;
+    gap: 7px;
+    margin-top: 8px;
+    flex-wrap: wrap;
+  }
+
+  .api-saved-tag {
+    font-size: 0.72rem;
+    font-family: var(--font-mono);
+    color: var(--accent);
+  }
+
+  .api-saved-tag.unsaved {
+    color: var(--text-muted);
+  }
+
+  /* Bookmaker Checkboxes */
+  .bookie-box {
+    background: var(--bg-input);
+    border: 1px solid var(--border);
+    border-radius: 11px;
+    padding: 12px;
+    margin-bottom: 12px;
+  }
+
+  .bookie-toolbar {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    gap: 8px;
+    flex-wrap: wrap;
+    margin-bottom: 10px;
+  }
+
+  .bookie-count-badge {
+    font-size: 0.75rem;
+    font-family: var(--font-mono);
+    padding: 4px 10px;
+    border-radius: 99px;
+    background: var(--accent-dim);
+    color: var(--accent);
+    border: 1px solid rgba(0, 229, 153, 0.35);
+    font-weight: 700;
+  }
+
+  .bookie-count-badge.warn {
+    background: rgba(255, 77, 79, 0.15);
+    color: var(--danger);
+    border-color: rgba(255, 77, 79, 0.4);
+  }
+
+  .bookie-list {
+    display: grid;
+    grid-template-columns: repeat(auto-fill, minmax(135px, 1fr));
+    gap: 8px;
+    margin-bottom: 12px;
+  }
+
+  .bk-item {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    background: var(--bg-card);
+    border: 1px solid var(--border);
+    color: var(--text-muted);
+    padding: 9px 10px;
+    border-radius: 8px;
+    font-size: 0.83rem;
+    font-weight: 600;
+    cursor: pointer;
+    touch-action: manipulation;
+  }
+
+  .bk-item.checked {
+    border-color: var(--blue);
+    background: rgba(56, 189, 248, 0.13);
+    color: var(--text-main);
+  }
+
+  .bk-item input[type="checkbox"] {
+    width: 16px;
+    height: 16px;
+    accent-color: var(--accent);
+    cursor: pointer;
+    flex-shrink: 0;
+  }
+
+  .add-bk-form {
+    display: flex;
+    gap: 8px;
+    align-items: center;
+  }
+
+  .mini-actions {
+    display: flex;
+    gap: 6px;
+    flex-wrap: wrap;
+  }
+
+  .mini-btn {
+    background: var(--bg-card);
+    border: 1px solid var(--border);
+    color: var(--text-muted);
+    padding: 5px 9px;
+    border-radius: 6px;
+    font-size: 0.75rem;
+    font-weight: 600;
+    cursor: pointer;
+  }
+
+  .mini-btn:hover {
+    border-color: var(--accent);
+    color: var(--accent);
+  }
+
+  /* Quick Chips */
+  .chips {
+    display: flex;
+    gap: 6px;
+    flex-wrap: wrap;
+    margin-top: 8px;
+  }
+
+  .chip {
+    background: var(--bg-input);
+    border: 1px solid var(--border);
+    color: var(--text-muted);
+    padding: 6px 10px;
+    border-radius: 7px;
+    font-size: 0.78rem;
+    font-family: var(--font-mono);
+    cursor: pointer;
+  }
+
+  .chip:hover {
+    border-color: var(--accent);
+    color: var(--accent);
+  }
+
+  /* Buttons */
+  .btn-group {
+    display: flex;
+    gap: 9px;
+    margin-top: 12px;
+    flex-wrap: wrap;
+  }
+
+  button {
+    cursor: pointer;
+    border: none;
+    border-radius: 9px;
+    padding: 11px 15px;
+    font-weight: 600;
+    font-size: 0.86rem;
+    touch-action: manipulation;
+  }
+
+  .btn-primary {
+    background: var(--accent);
+    color: #06130e;
+    flex: 1;
+    min-width: 140px;
+  }
+
+  .btn-secondary {
+    background: var(--bg-input);
+    color: var(--text-main);
+    border: 1px solid var(--border);
+  }
+
+  .btn-virtual {
+    background: rgba(192, 132, 252, 0.16);
+    color: var(--purple);
+    border: 1px solid rgba(192, 132, 252, 0.4);
+  }
+
+  .btn-small {
+    padding: 7px 11px;
+    font-size: 0.78rem;
+  }
+
+  /* Badges */
+  .bookie-tag {
+    display: inline-block;
+    font-size: 0.72rem;
+    font-weight: 700;
+    color: var(--blue);
+    background: rgba(56, 189, 248, 0.12);
+    border: 1px solid rgba(56, 189, 248, 0.3);
+    padding: 2px 7px;
+    border-radius: 5px;
+    margin-top: 4px;
+  }
+
+  .league-pill {
+    display: inline-block;
+    font-size: 0.72rem;
+    font-weight: 600;
+    color: var(--gold);
+    background: rgba(245, 176, 65, 0.12);
+    border: 1px solid rgba(245, 176, 65, 0.28);
+    padding: 2px 8px;
+    border-radius: 99px;
+    margin-top: 4px;
+  }
+
+  .virtual-pill {
+    display: inline-block;
+    font-size: 0.68rem;
+    font-weight: 800;
+    letter-spacing: 0.5px;
+    color: var(--purple);
+    background: rgba(192, 132, 252, 0.15);
+    border: 1px solid rgba(192, 132, 252, 0.4);
+    padding: 2px 7px;
+    border-radius: 99px;
+    margin-left: 4px;
+    vertical-align: middle;
+  }
+
+  .virtual-note {
+    background: rgba(192, 132, 252, 0.1);
+    border: 1px solid rgba(192, 132, 252, 0.3);
+    color: var(--text-muted);
+    padding: 9px 12px;
+    border-radius: 9px;
+    font-size: 0.79rem;
+    margin-top: 10px;
+  }
+
+  .virtual-note strong {
+    color: var(--purple);
+  }
+
+  /* Stake Boxes */
+  .stake-boxes {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 10px;
+    margin: 14px 0;
+  }
+
+  @media (max-width: 560px) {
+    .stake-boxes {
+      grid-template-columns: 1fr;
+    }
+  }
+
+  .stake-box {
+    background: var(--bg-input);
+    border: 2px solid var(--border);
+    border-radius: 11px;
+    padding: 12px 10px;
+    text-align: center;
+    cursor: pointer;
+  }
+
+  .stake-box.simulated-win {
+    border-color: var(--accent);
+    background: rgba(0, 229, 153, 0.08);
+  }
+
+  .stake-box .outcome {
+    font-size: 0.75rem;
+    color: var(--text-muted);
+    text-transform: uppercase;
+    font-weight: 700;
+  }
+
+  .stake-box .amount {
+    font-family: var(--font-mono);
+    font-size: 1rem;
+    font-weight: 700;
+    margin: 5px 0;
+  }
+
+  .stake-box .return-hint {
+    font-size: 0.73rem;
+    color: var(--accent);
+    font-family: var(--font-mono);
+    margin-top: 6px;
+  }
+
+  .calc-bk-select {
+    margin-top: 4px;
+    padding: 6px 8px;
+    font-size: 0.78rem;
+    background: var(--bg-card);
+    color: var(--blue);
+    border: 1px solid rgba(56, 189, 248, 0.35);
+    border-radius: 7px;
+  }
+
+  .sim-banner {
+    background: var(--bg-input);
+    border: 1px dashed var(--border);
+    border-radius: 9px;
+    padding: 10px 12px;
+    font-size: 0.82rem;
+    color: var(--text-muted);
+    margin-bottom: 12px;
+    display: flex;
+    justify-content: space-between;
+    gap: 8px;
+    flex-wrap: wrap;
+  }
+
+  .sim-banner strong {
+    color: var(--text-main);
+  }
+
+  .summary-bar {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    padding: 14px 16px;
+    border-radius: 11px;
+    background: var(--accent-dim);
+    border: 1px solid rgba(0, 229, 153, 0.35);
+    gap: 12px;
+    flex-wrap: wrap;
+  }
+
+  .summary-bar.loss {
+    background: rgba(255, 77, 79, 0.12);
+    border-color: rgba(255, 77, 79, 0.35);
+  }
+
+  .summary-bar .val {
+    font-family: var(--font-mono);
+    font-size: 1.15rem;
+    font-weight: 800;
+    color: var(--accent);
+  }
+
+  .summary-bar.loss .val {
+    color: var(--danger);
+  }
+
+  /* Filter & Table */
+  .filter-bar {
+    display: flex;
+    gap: 10px;
+    flex-wrap: wrap;
+    margin-bottom: 12px;
+  }
+
+  .filter-bar select,
+  .filter-bar input {
+    max-width: 250px;
+    padding: 8px 11px;
+    font-size: 0.84rem;
+  }
+
+  .table-wrap {
+    overflow-x: auto;
+  }
+
+  table {
+    width: 100%;
+    border-collapse: collapse;
+  }
+
+  th {
+    text-align: left;
+    font-size: 0.74rem;
+    text-transform: uppercase;
+    color: var(--text-muted);
+    padding: 10px 12px;
+    border-bottom: 1px solid var(--border);
+  }
+
+  td {
+    padding: 12px;
+    border-bottom: 1px solid var(--border);
+    font-size: 0.86rem;
+    vertical-align: middle;
+  }
+
+  tbody tr {
+    cursor: pointer;
+  }
+
+  tbody tr.selected-row td {
+    background: rgba(0, 229, 153, 0.08);
+  }
+
+  .mono {
+    font-family: var(--font-mono);
+  }
+
+  .badge-profit {
+    background: var(--accent-dim);
+    color: var(--accent);
+    padding: 5px 10px;
+    border-radius: 6px;
+    font-family: var(--font-mono);
+    font-weight: 700;
+    font-size: 0.82rem;
+    display: inline-block;
+    white-space: nowrap;
+  }
+
+  .odd-cell {
+    display: flex;
+    flex-direction: column;
+    align-items: flex-start;
+    gap: 3px;
+  }
+
+  .odd-pill {
+    background: var(--bg-input);
+    border: 1px solid var(--border);
+    padding: 3px 8px;
+    border-radius: 6px;
+    font-family: var(--font-mono);
+    font-size: 0.83rem;
+    font-weight: 700;
+  }
+
+  .empty-state {
+    text-align: center;
+    padding: 32px 16px;
+    color: var(--text-muted);
+  }
+
+  .hidden {
+    display: none !important;
+  }
+
+  .toast {
+    position: fixed;
+    bottom: 18px;
+    right: 18px;
+    background: var(--bg-card);
+    border: 1px solid var(--accent);
+    color: var(--text-main);
+    padding: 11px 15px;
+    border-radius: 10px;
+    font-size: 0.85rem;
+    z-index: 999;
+    opacity: 0;
+    transform: translateY(10px);
+    transition: all 0.2s;
+    pointer-events: none;
+    max-width: 90vw;
+  }
+
+  .toast.show {
+    opacity: 1;
+    transform: translateY(0);
+  }
+</style>
+</head>
+<body>
+
+<div class="container">
+  <header>
+    <div class="brand">
+      <div class="brand-badge">1X2</div>
+      <div>
+        <h1>Apex<span>Arb</span> Studio</h1>
+        <div class="card-sub">All-Leagues &amp; Virtual Games 1X2 Arbitrage Engine</div>
+      </div>
+    </div>
+
+    <div class="status-pill">
+      <div class="dot"></div>
+      <span id="engineStatus">Ready • Min Profit: UGX 1,000</span>
+    </div>
+  </header>
+
+  <div class="nav-tabs" id="navTabs">
+    <button type="button" class="tab-btn active" data-tab="scanner">Leagues &amp; Virtuals</button>
+    <button type="button" class="tab-btn" data-tab="bookies">My Bookmakers (<span id="tabBookieCount">5</span>)</button>
+    <button type="button" class="tab-btn" data-tab="manual">+ Custom / Virtual Match</button>
+    <button type="button" class="tab-btn" data-tab="saved">Saved Picks (<span id="savedCount">0</span>)</button>
+  </div>
+
+  <div class="grid-main">
+    <div>
+      <!-- TAB 1: SCANNER -->
+      <div id="tab-scanner" class="card">
+        <div class="card-header">
+          <div>
+            <div class="card-title">1. Global League, Virtual &amp; UGX Scanner</div>
+            <div class="card-sub">Uses odds only from your selected bookmakers (3+ recommended)</div>
+          </div>
+          <span class="bookie-count-badge" id="scannerBookieBadge">5 Bookies Active</span>
+        </div>
+
+        <div class="row-2">
+          <div class="form-group">
+            <div class="field-label"><label for="testBankroll">Test Stake (UGX)</label></div>
+            <input type="number" id="testBankroll" value="25000" min="100" step="500">
+          </div>
+          <div class="form-group">
+            <div class="field-label"><label for="minProfitThreshold">Min Profit Filter (UGX)</label></div>
+            <input type="number" id="minProfitThreshold" value="1000" min="1" step="100">
+          </div>
+        </div>
+
+        <div class="form-group">
+          <div class="field-label">
+            <label for="leaguePreset">League / Virtual Scope Preset</label>
+            <span id="loadedLeaguesInfo" style="color: var(--blue);">All Upcoming Supported</span>
+          </div>
+          <select id="leaguePreset">
+            <option value="upcoming" selected>All Upcoming Leagues Worldwide (Single Request)</option>
+            <option value="VIRTUAL_GAMES_MODE">Virtual Games — Virtual Football &amp; Sports (Demo/Custom)</option>
+            <option value="ALL_ACTIVE_SOCCER">All Active Soccer / Football Leagues (Multi-League Scan)</option>
+            <option value="ALL_ACTIVE_SPORTS">All Active Sports &amp; Leagues (Multi-League Scan)</option>
+            <option value="soccer_epl">England — Premier League (soccer_epl)</option>
+            <option value="soccer_efl_champ">England — Championship (soccer_efl_champ)</option>
+            <option value="soccer_spain_la_liga">Spain — La Liga (soccer_spain_la_liga)</option>
+            <option value="soccer_italy_serie_a">Italy — Serie A (soccer_italy_serie_a)</option>
+            <option value="soccer_germany_bundesliga">Germany — Bundesliga (soccer_germany_bundesliga)</option>
+            <option value="soccer_france_ligue_one">France — Ligue 1 (soccer_france_ligue_one)</option>
+            <option value="soccer_uefa_champs_league">UEFA — Champions League (soccer_uefa_champs_league)</option>
+            <option value="soccer_uefa_europa_league">UEFA — Europa League (soccer_uefa_europa_league)</option>
+            <option value="soccer_usa_mls">USA — MLS (soccer_usa_mls)</option>
+            <option value="soccer_brazil_campeonato">Brazil — Serie A (soccer_brazil_campeonato)</option>
+            <option value="basketball_nba">Basketball — NBA (basketball_nba)</option>
+          </select>
+        </div>
+
+        <div class="row-2">
+          <div class="form-group">
+            <div class="field-label"><label for="sportKey">League / Sport Key</label></div>
+            <input type="text" id="sportKey" value="upcoming">
+          </div>
+          <div class="form-group">
+            <div class="field-label">
+              <label for="apiKey">Odds API Key (v4)</label>
+              <span class="api-saved-tag unsaved" id="apiKeyStatus">Not Saved</span>
+            </div>
+            <div class="api-key-box">
+              <input type="password" id="apiKey" placeholder="Enter or paste API key">
+              <div class="api-key-actions">
+                <button type="button" class="btn-secondary btn-small" id="btnSaveApiKey">Save Key</button>
+                <button type="button" class="btn-secondary btn-small" id="btnToggleApiKey">Show</button>
+                <button type="button" class="btn-secondary btn-small" id="btnClearApiKey">Clear</button>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <div class="row-2">
+          <div class="form-group">
+            <div class="field-label"><label for="regionsInput">Bookmaker Regions</label></div>
+            <input type="text" id="regionsInput" value="uk,eu,us,au">
+          </div>
+          <div class="form-group">
+            <div class="field-label"><label for="maxLeaguesScan">Max Leagues in Multi-Scan</label></div>
+            <input type="number" id="maxLeaguesScan" value="12" min="1" max="50">
+          </div>
+        </div>
+
+        <div class="form-group">
+          <div class="field-label"><label for="apiUrl">Odds Endpoint Template</label></div>
+          <input type="text" id="apiUrl" value="https://api.the-odds-api.com/v4/sports/{sport}/odds/?regions={regions}&markets=h2h&apiKey={key}">
+        </div>
+
+        <div class="btn-group">
+          <button type="button" class="btn-primary" id="btnScanLive">Scan League(s) Live</button>
+          <button type="button" class="btn-secondary" id="btnFetchLeagues">Fetch League List</button>
+          <button type="button" class="btn-secondary" id="btnDemoScan">Run Real Demo</button>
+          <button type="button" class="btn-virtual" id="btnVirtualDemo">Run Virtual Demo</button>
+        </div>
+
+        <div class="virtual-note">
+          <strong>Virtual Games Note:</strong> Bookmaker virtual games run on fast internal RNG cycles and aren't published on live sports APIs. Use <strong>Run Virtual Demo</strong> or add live virtual odds in <strong>+ Custom / Virtual Match</strong> to compute exact 1X2 stakes.
+        </div>
+      </div>
+
+      <!-- TAB 2: BOOKMAKERS -->
+      <div id="tab-bookies" class="card hidden">
+        <div class="card-header">
+          <div>
+            <div class="card-title">Choose Your Bookmakers (At Least 3)</div>
+            <div class="card-sub">Tap any checkbox to include or exclude that bookmaker</div>
+          </div>
+          <span class="bookie-count-badge" id="bookiePanelBadge">Selected: 5 (Ready)</span>
+        </div>
+
+        <div class="bookie-box">
+          <div class="bookie-toolbar">
+            <span style="font-size: 0.8rem; color: var(--text-muted); font-weight: 600;">Active Bookmakers:</span>
+            <div class="mini-actions">
+              <button type="button" class="mini-btn" data-bkpreset="ug">UG Top 5</button>
+              <button type="button" class="mini-btn" data-bkpreset="global">Global Sharp</button>
+              <button type="button" class="mini-btn" data-bkpreset="all">Select All</button>
+            </div>
+          </div>
+
+          <div class="bookie-list" id="bookieListContainer"></div>
+
+          <div class="add-bk-form">
+            <input type="text" id="newBookieInput" placeholder="Add another bookmaker name...">
+            <button type="button" class="btn-secondary btn-small" id="btnAddBookie">+ Add</button>
+          </div>
+        </div>
+
+        <div class="card-sub">
+          Selections save automatically on your device. Choose at least 3 bookmakers for full multi-bookmaker 1X2 arbitrage scanning.
+        </div>
+      </div>
+
+      <!-- TAB 3: CUSTOM & VIRTUAL MATCH -->
+      <div id="tab-manual" class="card hidden">
+        <div class="card-header">
+          <div>
+            <div class="card-title">Test Custom Real or Virtual Match</div>
+            <div class="card-sub">Enter odds from your chosen bookmakers for any real league or virtual round</div>
+          </div>
+        </div>
+
+        <div class="row-2">
+          <div class="form-group">
+            <div class="field-label"><label for="customMatchType">Event Category</label></div>
+            <select id="customMatchType">
+              <option value="real">Real League Match</option>
+              <option value="virtual">Virtual Game Round</option>
+            </select>
+          </div>
+          <div class="form-group">
+            <div class="field-label"><label for="customLeague">League / Virtual Competition</label></div>
+            <input type="text" id="customLeague" value="Global / Custom League" placeholder="e.g., Virtual Premier League">
+          </div>
+        </div>
+
+        <div class="row-2">
+          <div class="form-group">
+            <div class="field-label"><label for="customHome">Home Team / Side (1)</label></div>
+            <input type="text" id="customHome" placeholder="e.g., Manchester Red (V)">
+          </div>
+          <div class="form-group">
+            <div class="field-label"><label for="customAway">Away Team / Side (2)</label></div>
+            <input type="text" id="customAway" placeholder="e.g., London Blue (V)">
+          </div>
+        </div>
+
+        <div class="row-3">
+          <div class="form-group">
+            <div class="field-label"><label for="customO1">1 Odds</label></div>
+            <input type="number" id="customO1" value="3.20" step="0.01" min="1.01">
+          </div>
+          <div class="form-group">
+            <div class="field-label"><label for="customOX">X Odds</label></div>
+            <input type="number" id="customOX" value="3.65" step="0.01" min="1.01">
+          </div>
+          <div class="form-group">
+            <div class="field-label"><label for="customO2">2 Odds</label></div>
+            <input type="number" id="customO2" value="3.15" step="0.01" min="1.01">
+          </div>
+        </div>
+
+        <div class="row-3">
+          <div class="form-group">
+            <div class="field-label"><label for="customB1Select">Bookie (1)</label></div>
+            <select id="customB1Select"></select>
+          </div>
+          <div class="form-group">
+            <div class="field-label"><label for="customBXSelect">Bookie (X)</label></div>
+            <select id="customBXSelect"></select>
+          </div>
+          <div class="form-group">
+            <div class="field-label"><label for="customB2Select">Bookie (2)</label></div>
+            <select id="customB2Select"></select>
+          </div>
+        </div>
+
+        <div class="btn-group">
+          <button type="button" class="btn-primary" id="btnAddCustomMatch">Test &amp; Add to Scanner</button>
+        </div>
+      </div>
+
+      <!-- TAB 4: SAVED PICKS -->
+      <div id="tab-saved" class="card hidden">
+        <div class="card-header">
+          <div>
+            <div class="card-title">Saved Profitable Opportunities</div>
+            <div class="card-sub">Tap Load on any saved item to inspect stakes</div>
+          </div>
+          <button type="button" class="btn-secondary btn-small" id="btnClearSaved">Clear All</button>
+        </div>
+        <div id="savedListContainer">
+          <div class="empty-state">No saved matches yet.</div>
+        </div>
+      </div>
+    </div>
+
+    <!-- RIGHT PANEL: CALCULATOR -->
+    <div class="card">
+      <div class="card-header">
+        <div>
+          <div class="card-title" id="calcTitle">2. Interactive Stake Calculator</div>
+          <div class="card-sub" id="calcSubtitle">Adjust stake, choose bookmakers, or tap 1 / X / 2 to simulate</div>
+        </div>
+        <button type="button" class="btn-secondary btn-small" id="btnSaveCalc">+ Save Pick</button>
+      </div>
+
+      <div class="form-group">
+        <div class="field-label">
+          <label for="calcMoney">Total Capital to Invest (UGX)</label>
+          <span class="mono" style="color: var(--accent);" id="sliderDisplay">UGX 25,000</span>
+        </div>
+        <input type="number" id="calcMoney" value="25000" min="100" step="500">
+        <input type="range" id="moneySlider" min="5000" max="500000" step="1000" value="25000">
+        <div class="chips" id="amountChips">
+          <button type="button" class="chip" data-amt="10000">10,000</button>
+          <button type="button" class="chip" data-amt="25000">25,000</button>
+          <button type="button" class="chip" data-amt="50000">50,000</button>
+          <button type="button" class="chip" data-amt="100000">100,000</button>
+          <button type="button" class="chip" data-amt="250000">250,000</button>
+        </div>
+      </div>
+
+      <div class="row-3">
+        <div class="form-group">
+          <div class="field-label"><label for="odd1">Home (1) Odds</label></div>
+          <input type="number" id="odd1" value="3.20" min="1.01" step="0.01">
+        </div>
+        <div class="form-group">
+          <div class="field-label"><label for="oddX">Draw (X) Odds</label></div>
+          <input type="number" id="oddX" value="3.65" min="1.01" step="0.01">
+        </div>
+        <div class="form-group">
+          <div class="field-label"><label for="odd2">Away (2) Odds</label></div>
+          <input type="number" id="odd2" value="3.15" min="1.01" step="0.01">
+        </div>
+      </div>
+
+      <div class="stake-boxes">
+        <div class="stake-box simulated-win" id="box1" data-sim="1">
+          <div class="outcome">Stake on 1</div>
+          <div class="amount" id="stake1">UGX 0</div>
+          <select class="calc-bk-select" id="calcBookieSelect1" aria-label="Bookmaker for 1"></select>
+          <div class="return-hint" id="ret1">Payout: UGX 0</div>
+        </div>
+        <div class="stake-box" id="boxX" data-sim="X">
+          <div class="outcome">Stake on X</div>
+          <div class="amount" id="stakeX">UGX 0</div>
+          <select class="calc-bk-select" id="calcBookieSelectX" aria-label="Bookmaker for X"></select>
+          <div class="return-hint" id="retX">Payout: UGX 0</div>
+        </div>
+        <div class="stake-box" id="box2" data-sim="2">
+          <div class="outcome">Stake on 2</div>
+          <div class="amount" id="stake2">UGX 0</div>
+          <select class="calc-bk-select" id="calcBookieSelect2" aria-label="Bookmaker for 2"></select>
+          <div class="return-hint" id="ret2">Payout: UGX 0</div>
+        </div>
+      </div>
+
+      <div class="sim-banner" id="simBreakdown">
+        <span>Tap <strong>1</strong>, <strong>X</strong>, or <strong>2</strong> above to simulate match result.</span>
+      </div>
+
+      <div class="summary-bar" id="summaryBar">
+        <div>
+          <div class="label" id="profitStatusLabel">Guaranteed Net Profit (Any Outcome)</div>
+          <div class="card-sub" id="marginInfo">Implied Sum: 0.00%</div>
+        </div>
+        <div style="text-align: right;">
+          <div class="val" id="netProfit">+UGX 0</div>
+          <div class="card-sub" id="roiInfo">ROI: 0.00%</div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- BOTTOM RESULTS TABLE -->
+  <div class="card">
+    <div class="card-header">
+      <div>
+        <div class="card-title">3. Proven Profitable Opportunities (&ge; Min UGX Profit)</div>
+        <div class="card-sub" id="resultsSubtitle">Tap any row to load into the calculator</div>
+      </div>
+      <span class="badge-profit" id="matchCountBadge">0 Qualified Found</span>
+    </div>
+
+    <div class="filter-bar">
+      <select id="categoryFilterSelect">
+        <option value="__ALL__">All Events (Real + Virtual)</option>
+        <option value="real">Real Leagues Only</option>
+        <option value="virtual">Virtual Games Only</option>
+      </select>
+      <select id="leagueFilterSelect">
+        <option value="__ALL__">All Scanned Leagues</option>
+      </select>
+      <input type="text" id="matchSearchInput" placeholder="Filter by team, league, or bookmaker...">
+    </div>
+
+    <div class="table-wrap">
+      <table>
+        <thead>
+          <tr>
+            <th>Match &amp; League</th>
+            <th>1 Odds &amp; Bookie</th>
+            <th>X Odds &amp; Bookie</th>
+            <th>2 Odds &amp; Bookie</th>
+            <th>UGX Stakes (1 / X / 2)</th>
+            <th>Net Profit</th>
+            <th>ROI</th>
+            <th>Actions</th>
+          </tr>
+        </thead>
+        <tbody id="profitableTableBody">
+          <tr>
+            <td colspan="8" class="empty-state">
+              Tap <strong>"My Bookmakers"</strong> to pick 3+ bookmakers, then tap <strong>"Run Real Demo"</strong>, <strong>"Run Virtual Demo"</strong>, or <strong>"Scan League(s) Live"</strong>.
+            </td>
+          </tr>
+        </tbody>
+      </table>
+    </div>
+  </div>
+</div>
+
+<div class="toast" id="toast"></div>
+
+<script>
+(function() {
+  const API_STORAGE_KEY = 'apexOddsApiKey';
+  const DEFAULT_BOOKMAKERS = [
+    'BetPawa', '1xBet', 'Fortebet', 'Gal Sport', 'Betway UG',
+    '22Bet', 'Melbet', 'Bet365', 'Pinnacle', 'Unibet',
+    'William Hill', 'Betfair', 'SportyBet'
+  ];
+
+  let allBookmakers = loadJSON('apexAllBookies', DEFAULT_BOOKMAKERS);
+  let selectedBookmakers = loadJSON('apexSelectedBookies', [
+    'BetPawa', '1xBet', 'Fortebet', 'Gal Sport', 'Betway UG'
+  ]);
+
+  let rawEventsFeed = [];
+  let currentFeed = [];
+  let availableSportsCatalog = [];
+  let selectedMatchIndex = null;
+  let simulatedOutcome = '1';
+  let activeMatchLabel = 'Custom / Active Match';
+  let activeLeagueLabel = '1X2 Market';
+  let activeIsVirtual = false;
+  let activeBookies = { b1: '1xBet', bX: 'BetPawa', b2: 'Fortebet' };
+  let savedPicks = loadJSON('apexArbSaved', []);
+  let toastTimer = null;
+
+  function loadJSON(key, fallback) {
+    try {
+      const raw = localStorage.getItem(key);
+      return raw ? JSON.parse(raw) : fallback;
+    } catch (_) {
+      return fallback;
+    }
+  }
+
+  function saveJSON(key, val) {
+    try {
+      localStorage.setItem(key, JSON.stringify(val));
+    } catch (_) {}
+  }
+
+  function loadSavedApiKey() {
+    try {
+      const saved = localStorage.getItem(API_STORAGE_KEY) || '';
+      const input = document.getElementById('apiKey');
+      const statusEl = document.getElementById('apiKeyStatus');
+      if (saved) {
+        input.value = saved;
+        statusEl.textContent = 'Saved on Device';
+        statusEl.classList.remove('unsaved');
+      } else {
+        statusEl.textContent = 'Not Saved';
+        statusEl.classList.add('unsaved');
+      }
+    } catch (_) {}
+  }
+
+  function saveApiKey() {
+    const val = document.getElementById('apiKey').value.trim();
+    const statusEl = document.getElementById('apiKeyStatus');
+    if (!val) {
+      showToast('Enter an API key before saving.');
+      return;
+    }
+    try {
+      localStorage.setItem(API_STORAGE_KEY, val);
+      statusEl.textContent = 'Saved on Device';
+      statusEl.classList.remove('unsaved');
+      showToast('API key saved on this device.');
+    } catch (_) {
+      showToast('Could not save API key to storage.');
+    }
+  }
+
+  function clearApiKey() {
+    const input = document.getElementById('apiKey');
+    const statusEl = document.getElementById('apiKeyStatus');
+    input.value = '';
+    try {
+      localStorage.removeItem(API_STORAGE_KEY);
+    } catch (_) {}
+    statusEl.textContent = 'Not Saved';
+    statusEl.classList.add('unsaved');
+    showToast('Saved API key cleared.');
+  }
+
+  function toggleApiKeyVisibility() {
+    const input = document.getElementById('apiKey');
+    const btn = document.getElementById('btnToggleApiKey');
+    const isPass = input.type === 'password';
+    input.type = isPass ? 'text' : 'password';
+    btn.textContent = isPass ? 'Hide' : 'Show';
+  }
+
+  function fmtUGX(num) {
+    return 'UGX ' + Math.round(Number(num) || 0).toLocaleString('en-US');
+  }
+
+  function showToast(msg) {
+    const t = document.getElementById('toast');
+    t.textContent = msg;
+    t.classList.add('show');
+    clearTimeout(toastTimer);
+    toastTimer = setTimeout(() => t.classList.remove('show'), 2800);
+  }
+
+  function normBookie(name) {
+    return String(name || '').trim().toLowerCase().replace(/[^a-z0-9]/g, '');
+  }
+
+  function isBookieChosen(providerName) {
+    if (!selectedBookmakers.length) return true;
+    const p = normBookie(providerName);
+    return selectedBookmakers.some(sel => {
+      const s = normBookie(sel);
+      return p === s || p.includes(s) || s.includes(p);
+    });
+  }
+
+  function switchTab(tabName) {
+    document.querySelectorAll('#navTabs .tab-btn').forEach(btn => {
+      btn.classList.toggle('active', btn.dataset.tab === tabName);
+    });
+    ['scanner', 'bookies', 'manual', 'saved'].forEach(id => {
+      document.getElementById('tab-' + id).classList.toggle('hidden', id !== tabName);
+    });
+    if (tabName === 'saved') renderSavedPicks();
+  }
+
+  function renderBookmakers() {
+    const listEl = document.getElementById('bookieListContainer');
+    const count = selectedBookmakers.length;
+    const ok = count >= 3;
+
+    listEl.innerHTML = '';
+    allBookmakers.forEach(bk => {
+      const isChecked = selectedBookmakers.includes(bk);
+      const label = document.createElement('label');
+      label.className = 'bk-item' + (isChecked ? ' checked' : '');
+
+      const cb = document.createElement('input');
+      cb.type = 'checkbox';
+      cb.checked = isChecked;
+      cb.addEventListener('change', () => {
+        if (cb.checked) {
+          if (!selectedBookmakers.includes(bk)) selectedBookmakers.push(bk);
+        } else {
+          selectedBookmakers = selectedBookmakers.filter(x => x !== bk);
+          if (selectedBookmakers.length < 3) {
+            showToast('Select at least 3 bookmakers for multi-bookie scanning.');
+          }
+        }
+        saveJSON('apexAllBookies', allBookmakers);
+        saveJSON('apexSelectedBookies', selectedBookmakers);
+        renderBookmakers();
+        rebuildFeedFromRawEvents();
+      });
+
+      const span = document.createElement('span');
+      span.textContent = bk;
+
+      label.appendChild(cb);
+      label.appendChild(span);
+      listEl.appendChild(label);
+    });
+
+    document.getElementById('tabBookieCount').textContent = count;
+
+    const panelBadge = document.getElementById('bookiePanelBadge');
+    panelBadge.textContent = ok ? `Selected: ${count} (Ready)` : `Selected: ${count} (Pick 3+)`;
+    panelBadge.classList.toggle('warn', !ok);
+
+    const scanBadge = document.getElementById('scannerBookieBadge');
+    scanBadge.textContent = ok ? `${count} Bookies Active` : `${count}/3 Bookies (Pick 3+)`;
+    scanBadge.classList.toggle('warn', !ok);
+
+    const optionPool = [...new Set([...selectedBookmakers, ...allBookmakers, activeBookies.b1, activeBookies.bX, activeBookies.b2].filter(Boolean))];
+    ['customB1Select', 'customBXSelect', 'customB2Select'].forEach((id, idx) => {
+      const sel = document.getElementById(id);
+      const currentVal = sel.value;
+      sel.innerHTML = '';
+      optionPool.forEach(name => {
+        const opt = document.createElement('option');
+        opt.value = name;
+        opt.textContent = name;
+        sel.appendChild(opt);
+      });
+      if (currentVal && optionPool.includes(currentVal)) {
+        sel.value = currentVal;
+      } else {
+        const defaults = [selectedBookmakers[0] || '1xBet', selectedBookmakers[1] || 'BetPawa', selectedBookmakers[2] || 'Fortebet'];
+        sel.value = defaults[idx] || optionPool[0] || '';
+      }
+    });
+
+    syncCalcBookieSelects();
+  }
+
+  function syncCalcBookieSelects() {
+    const pool = [...new Set([...selectedBookmakers, ...allBookmakers, activeBookies.b1, activeBookies.bX, activeBookies.b2].filter(Boolean))];
+    [
+      { id: 'calcBookieSelect1', key: 'b1' },
+      { id: 'calcBookieSelectX', key: 'bX' },
+      { id: 'calcBookieSelect2', key: 'b2' }
+    ].forEach(({ id, key }) => {
+      const sel = document.getElementById(id);
+      sel.innerHTML = '';
+      pool.forEach(bk => {
+        const opt = document.createElement('option');
+        opt.value = bk;
+        opt.textContent = bk;
+        sel.appendChild(opt);
+      });
+      sel.value = activeBookies[key] || pool[0] || '';
+    });
+  }
+
+  function addCustomBookmaker() {
+    const input = document.getElementById('newBookieInput');
+    const name = input.value.trim();
+    if (!name) {
+      showToast('Type a bookmaker name first.');
+      return;
+    }
+    if (!allBookmakers.some(b => normBookie(b) === normBookie(name))) {
+      allBookmakers.push(name);
+    }
+    if (!selectedBookmakers.some(b => normBookie(b) === normBookie(name))) {
+      selectedBookmakers.push(name);
+    }
+    input.value = '';
+    saveJSON('apexAllBookies', allBookmakers);
+    saveJSON('apexSelectedBookies', selectedBookmakers);
+    renderBookmakers();
+    rebuildFeedFromRawEvents();
+    showToast(`Added "${name}"`);
+  }
+
+  function applyBookiePreset(type) {
+    if (type === 'ug') {
+      selectedBookmakers = ['BetPawa', '1xBet', 'Fortebet', 'Gal Sport', 'Betway UG'];
+    } else if (type === 'global') {
+      selectedBookmakers = ['Pinnacle', 'Bet365', '1xBet', 'Unibet', 'William Hill', 'Betfair'];
+    } else {
+      selectedBookmakers = [...allBookmakers];
+    }
+    saveJSON('apexSelectedBookies', selectedBookmakers);
+    renderBookmakers();
+    rebuildFeedFromRawEvents();
+    showToast(`Updated active bookmakers (${selectedBookmakers.length})`);
+  }
+
+  function applyLeaguePreset() {
+    const preset = document.getElementById('leaguePreset').value;
+    const sportInput = document.getElementById('sportKey');
+    const infoEl = document.getElementById('loadedLeaguesInfo');
+    sportInput.value = preset;
+    if (preset === 'VIRTUAL_GAMES_MODE') {
+      infoEl.textContent = 'Virtual Games Demo/Custom';
+      loadVirtualDemoMatches();
+    } else if (preset === 'ALL_ACTIVE_SOCCER') {
+      infoEl.textContent = 'All Active Soccer Leagues';
+    } else if (preset === 'ALL_ACTIVE_SPORTS') {
+      infoEl.textContent = 'All Active Global Sports';
+    } else if (preset === 'upcoming') {
+      infoEl.textContent = 'All Upcoming Supported';
+    } else {
+      infoEl.textContent = preset;
+    }
+  }
+
+  function evaluate1X2(totalStake, o1, oX, o2) {
+    if (!totalStake || totalStake <= 0 || o1 <= 1 || oX <= 1 || o2 <= 1) return null;
+    const p1 = 1 / o1;
+    const pX = 1 / oX;
+    const p2 = 1 / o2;
+    const totalImplied = p1 + pX + p2;
+    const s1 = (totalStake * p1) / totalImplied;
+    const sX = (totalStake * pX) / totalImplied;
+    const s2 = (totalStake * p2) / totalImplied;
+    const guaranteedReturn = s1 * o1;
+    const netProfit = guaranteedReturn - totalStake;
+    const roi = (netProfit / totalStake) * 100;
+    return { s1, sX, s2, guaranteedReturn, netProfit, roi, totalImpliedPercent: totalImplied * 100, isProfitable: netProfit > 0 };
+  }
+
+  function selectSimulatedOutcome(outcome) {
+    simulatedOutcome = outcome;
+    ['1', 'X', '2'].forEach(k => {
+      document.getElementById('box' + k).classList.toggle('simulated-win', k === outcome);
+    });
+    calculateStakes();
+  }
+
+  function calculateStakes() {
+    const money = parseFloat(document.getElementById('calcMoney').value) || 0;
+    const o1 = parseFloat(document.getElementById('odd1').value) || 0;
+    const oX = parseFloat(document.getElementById('oddX').value) || 0;
+    const o2 = parseFloat(document.getElementById('odd2').value) || 0;
+    const minTarget = parseFloat(document.getElementById('minProfitThreshold').value) || 1000;
+
+    document.getElementById('sliderDisplay').textContent = fmtUGX(money);
+    const res = evaluate1X2(money, o1, oX, o2);
+    const bar = document.getElementById('summaryBar');
+    const simBox = document.getElementById('simBreakdown');
+
+    if (!res) {
+      document.getElementById('stake1').textContent = 'UGX 0';
+      document.getElementById('stakeX').textContent = 'UGX 0';
+      document.getElementById('stake2').textContent = 'UGX 0';
+      document.getElementById('netProfit').textContent = 'UGX 0';
+      simBox.innerHTML = '<span>Enter valid odds (&gt; 1.00) and UGX stake.</span>';
+      return;
+    }
+
+    document.getElementById('stake1').textContent = fmtUGX(res.s1);
+    document.getElementById('stakeX').textContent = fmtUGX(res.sX);
+    document.getElementById('stake2').textContent = fmtUGX(res.s2);
+
+    document.getElementById('ret1').textContent = `Payout: ${fmtUGX(res.s1 * o1)}`;
+    document.getElementById('retX').textContent = `Payout: ${fmtUGX(res.sX * oX)}`;
+    document.getElementById('ret2').textContent = `Payout: ${fmtUGX(res.s2 * o2)}`;
+
+    let winStake = res.s1, winOdd = o1, winBookie = activeBookies.b1, lost1 = res.sX, lost2 = res.s2;
+    if (simulatedOutcome === 'X') {
+      winStake = res.sX; winOdd = oX; winBookie = activeBookies.bX; lost1 = res.s1; lost2 = res.s2;
+    } else if (simulatedOutcome === '2') {
+      winStake = res.s2; winOdd = o2; winBookie = activeBookies.b2; lost1 = res.s1; lost2 = res.sX;
+    }
+
+    const grossWin = winStake * winOdd;
+    const coveredLoss = lost1 + lost2;
+    const meetsTarget = res.netProfit >= minTarget;
+    const profitColor = meetsTarget ? 'var(--accent)' : (res.isProfitable ? 'var(--gold)' : 'var(--danger)');
+
+    simBox.innerHTML = `
+      <span>If <strong>[${simulatedOutcome}] (${winBookie})</strong> wins: Payout <strong>${fmtUGX(grossWin)}</strong> covers lost legs (<strong>${fmtUGX(coveredLoss)}</strong>)</span>
+      <span class="mono" style="color:${profitColor};font-weight:700;">Net: ${res.netProfit >= 0 ? '+' : ''}${fmtUGX(res.netProfit)}</span>
+    `;
+
+    const sign = res.netProfit >= 0 ? '+' : '';
+    document.getElementById('netProfit').textContent = `${sign}${fmtUGX(res.netProfit)}`;
+    document.getElementById('roiInfo').textContent = `ROI: ${sign}${res.roi.toFixed(2)}%`;
+    document.getElementById('marginInfo').textContent = `Implied Sum: ${res.totalImpliedPercent.toFixed(2)}% (Target: >= ${fmtUGX(minTarget)})`;
+
+    if (meetsTarget) {
+      bar.classList.remove('loss');
+      document.getElementById('profitStatusLabel').textContent = `QUALIFIED PROFIT (>= ${fmtUGX(minTarget)}) • Guaranteed on 1, X, or 2`;
+    } else if (res.isProfitable) {
+      bar.classList.add('loss');
+      document.getElementById('profitStatusLabel').textContent = `BELOW ${fmtUGX(minTarget)} TARGET`;
+    } else {
+      bar.classList.add('loss');
+      document.getElementById('profitStatusLabel').textContent = 'NOT PROFITABLE • Implied Odds Sum > 100%';
+    }
+  }
+
+  function selectMatch(idx) {
+    const match = currentFeed[idx];
+    if (!match) return;
+    selectedMatchIndex = idx;
+    activeMatchLabel = `${match.home} vs ${match.away}`;
+    activeLeagueLabel = match.league || '1X2 Market';
+    activeIsVirtual = Boolean(match.isVirtual);
+    activeBookies = {
+      b1: match.b1 || 'Bookie 1',
+      bX: match.bX || 'Bookie X',
+      b2: match.b2 || 'Bookie 2'
+    };
+
+    const testAmt = parseFloat(document.getElementById('testBankroll').value) || 25000;
+    document.getElementById('calcMoney').value = testAmt;
+    if (testAmt <= 500000) document.getElementById('moneySlider').value = testAmt;
+
+    document.getElementById('odd1').value = match.o1;
+    document.getElementById('oddX').value = match.oX;
+    document.getElementById('odd2').value = match.o2;
+
+    document.getElementById('calcTitle').textContent = `2. Calculator: ${activeMatchLabel}`;
+    document.getElementById('calcSubtitle').textContent = `${activeIsVirtual ? '[VIRTUAL] ' : ''}${activeLeagueLabel} • Tap 1 / X / 2 to simulate`;
+    syncCalcBookieSelects();
+    calculateStakes();
+    renderMatchesTable();
+    showToast(`Loaded ${activeMatchLabel}`);
+  }
+
+  function updateLeagueFilterOptions() {
+    const sel = document.getElementById('leagueFilterSelect');
+    const prev = sel.value;
+    const leagues = [...new Set(currentFeed.map(m => m.league).filter(Boolean))].sort();
+    sel.innerHTML = `<option value="__ALL__">All Scanned Leagues (${leagues.length})</option>`;
+    leagues.forEach(lg => {
+      const opt = document.createElement('option');
+      opt.value = lg;
+      opt.textContent = lg;
+      sel.appendChild(opt);
+    });
+    if ([...sel.options].some(o => o.value === prev)) sel.value = prev;
+  }
+
+  function renderMatchesTable() {
+    const testAmount = parseFloat(document.getElementById('testBankroll').value) || 25000;
+    const minTarget = parseFloat(document.getElementById('minProfitThreshold').value) || 1000;
+    const selectedCategory = document.getElementById('categoryFilterSelect').value;
+    const selectedLeague = document.getElementById('leagueFilterSelect').value;
+    const searchQuery = (document.getElementById('matchSearchInput').value || '').trim().toLowerCase();
+    const tbody = document.getElementById('profitableTableBody');
+    tbody.innerHTML = '';
+
+    let qualifiedCount = 0;
+
+    currentFeed.forEach((match, idx) => {
+      const isVirt = Boolean(match.isVirtual);
+      if (selectedCategory === 'real' && isVirt) return;
+      if (selectedCategory === 'virtual' && !isVirt) return;
+      if (selectedLeague !== '__ALL__' && match.league !== selectedLeague) return;
+      if (searchQuery) {
+        const hay = `${match.home} ${match.away} ${match.league || ''} ${match.b1} ${match.bX} ${match.b2} ${isVirt ? 'virtual' : 'real'}`.toLowerCase();
+        if (!hay.includes(searchQuery)) return;
+      }
+
+      const result = evaluate1X2(testAmount, match.o1, match.oX, match.o2);
+      if (result && result.netProfit >= minTarget) {
+        qualifiedCount++;
+        const tr = document.createElement('tr');
+        if (selectedMatchIndex === idx) tr.classList.add('selected-row');
+        tr.addEventListener('click', () => selectMatch(idx));
+
+        const virtualTag = isVirt ? '<span class="virtual-pill">VIRTUAL</span>' : '';
+
+        tr.innerHTML = `
+          <td>
+            <strong>${match.home} vs ${match.away}</strong>${virtualTag}<br>
+            <span class="league-pill">${match.league || '1X2 Market'}</span>
+          </td>
+          <td>
+            <div class="odd-cell">
+              <span class="odd-pill">${match.o1.toFixed(2)}</span>
+              <span class="bookie-tag">${match.b1 || 'Bookie 1'}</span>
+            </div>
+          </td>
+          <td>
+            <div class="odd-cell">
+              <span class="odd-pill">${match.oX.toFixed(2)}</span>
+              <span class="bookie-tag">${match.bX || 'Bookie X'}</span>
+            </div>
+          </td>
+          <td>
+            <div class="odd-cell">
+              <span class="odd-pill">${match.o2.toFixed(2)}</span>
+              <span class="bookie-tag">${match.b2 || 'Bookie 2'}</span>
+            </div>
+          </td>
+          <td class="mono" style="font-size:0.8rem;line-height:1.6;">
+            1: <strong>${fmtUGX(result.s1)}</strong><br>
+            X: <strong>${fmtUGX(result.sX)}</strong><br>
+            2: <strong>${fmtUGX(result.s2)}</strong>
+          </td>
+          <td><span class="badge-profit">+${fmtUGX(result.netProfit)}</span></td>
+          <td class="mono" style="color:var(--accent);font-weight:700;">+${result.roi.toFixed(2)}%</td>
+          <td><button type="button" class="btn-secondary btn-small save-row-btn" data-idx="${idx}">Save</button></td>
+        `;
+
+        tr.querySelector('.save-row-btn').addEventListener('click', (e) => {
+          e.stopPropagation();
+          saveMatchAtIndex(idx);
+        });
+
+        tbody.appendChild(tr);
+      }
+    });
+
+    document.getElementById('matchCountBadge').textContent = `${qualifiedCount} Qualified (>= ${fmtUGX(minTarget)})`;
+    document.getElementById('resultsSubtitle').textContent =
+      `Using ${selectedBookmakers.length} chosen bookmakers • ${currentFeed.length} fixtures tested (${qualifiedCount} qualified).`;
+
+    if (qualifiedCount === 0) {
+      tbody.innerHTML = `
+        <tr>
+          <td colspan="8" class="empty-state">
+            No fixtures met <strong>${fmtUGX(minTarget)}</strong> profit across your <strong>${selectedBookmakers.length} chosen bookmakers</strong> with <strong>${fmtUGX(testAmount)}</strong>.
+          </td>
+        </tr>
+      `;
+    }
+  }
+
+  function rebuildFeedFromRawEvents() {
+    if (!rawEventsFeed.length) return;
+    currentFeed = rawEventsFeed.map(ev => {
+      let best1 = 0, b1 = '';
+      let bestX = 0, bX = '';
+      let best2 = 0, b2 = '';
+
+      (ev.quotes || []).forEach(q => {
+        if (!isBookieChosen(q.bookie)) return;
+        if (q.o1 > best1) { best1 = q.o1; b1 = q.bookie; }
+        if (q.oX > bestX) { bestX = q.oX; bX = q.bookie; }
+        if (q.o2 > best2) { best2 = q.o2; b2 = q.bookie; }
+      });
+
+      return {
+        home: ev.home,
+        away: ev.away,
+        league: ev.league,
+        isVirtual: Boolean(ev.isVirtual),
+        o1: best1, b1,
+        oX: bestX, bX,
+        o2: best2, b2
+      };
+    }).filter(m => m.o1 > 1 && m.oX > 1 && m.o2 > 1);
+
+    updateLeagueFilterOptions();
+    renderMatchesTable();
+  }
+
+  function addCustomMatch() {
+    const isVirtual = document.getElementById('customMatchType').value === 'virtual';
+    const league = document.getElementById('customLeague').value.trim() || (isVirtual ? 'Virtual Football League' : 'Custom League');
+    const home = document.getElementById('customHome').value.trim() || (isVirtual ? 'London Blue (V)' : 'Home Team');
+    const away = document.getElementById('customAway').value.trim() || (isVirtual ? 'Madrid White (V)' : 'Away Team');
+    const o1 = parseFloat(document.getElementById('customO1').value);
+    const oX = parseFloat(document.getElementById('customOX').value);
+    const o2 = parseFloat(document.getElementById('customO2').value);
+    const b1 = document.getElementById('customB1Select').value || 'Bookie 1';
+    const bX = document.getElementById('customBXSelect').value || 'Bookie X';
+    const b2 = document.getElementById('customB2Select').value || 'Bookie 2';
+
+    const testAmount = parseFloat(document.getElementById('testBankroll').value) || 25000;
+    const minTarget = parseFloat(document.getElementById('minProfitThreshold').value) || 1000;
+    const check = evaluate1X2(testAmount, o1, oX, o2);
+
+    if (!check) {
+      showToast('Enter valid odds greater than 1.00');
+      return;
+    }
+
+    currentFeed.unshift({ home, away, league, isVirtual, o1, oX, o2, b1, bX, b2 });
+    document.getElementById('categoryFilterSelect').value = '__ALL__';
+    updateLeagueFilterOptions();
+    selectMatch(0);
+
+    if (check.netProfit >= minTarget) {
+      showToast(`Qualified (+${fmtUGX(check.netProfit)}) & loaded.`);
+    } else {
+      showToast(`Loaded (Net ${fmtUGX(check.netProfit)} is below ${fmtUGX(minTarget)} filter).`);
+    }
+  }
+
+  function saveMatchAtIndex(idx) {
+    const m = currentFeed[idx];
+    if (!m) return;
+    savedPicks.unshift({ ...m, savedAt: new Date().toLocaleTimeString() });
+    saveJSON('apexArbSaved', savedPicks);
+    updateSavedBadge();
+    showToast(`Saved ${m.home} vs ${m.away}`);
+  }
+
+  function saveCurrentCalc() {
+    const o1 = parseFloat(document.getElementById('odd1').value);
+    const oX = parseFloat(document.getElementById('oddX').value);
+    const o2 = parseFloat(document.getElementById('odd2').value);
+    const parts = activeMatchLabel.split(' vs ');
+
+    savedPicks.unshift({
+      home: parts[0] || 'Custom',
+      away: parts[1] || 'Match',
+      league: activeLeagueLabel,
+      isVirtual: activeIsVirtual,
+      o1, oX, o2,
+      b1: activeBookies.b1,
+      bX: activeBookies.bX,
+      b2: activeBookies.b2,
+      savedAt: new Date().toLocaleTimeString()
+    });
+    saveJSON('apexArbSaved', savedPicks);
+    updateSavedBadge();
+    showToast('Saved current calculation');
+  }
+
+  function updateSavedBadge() {
+    document.getElementById('savedCount').textContent = savedPicks.length;
+  }
+
+  function renderSavedPicks() {
+    const container = document.getElementById('savedListContainer');
+    const testAmt = parseFloat(document.getElementById('calcMoney').value) || 25000;
+
+    if (!savedPicks.length) {
+      container.innerHTML = '<div class="empty-state">No saved matches yet.</div>';
+      return;
+    }
+
+    container.innerHTML = '';
+    savedPicks.forEach(item => {
+      const res = evaluate1X2(testAmt, item.o1, item.oX, item.o2);
+      const profitText = res ? `${res.netProfit >= 0 ? '+' : ''}${fmtUGX(res.netProfit)}` : 'UGX 0';
+      const virtTag = item.isVirtual ? '<span class="virtual-pill">VIRTUAL</span>' : '';
+
+      const row = document.createElement('div');
+      row.style.cssText = 'display:flex;justify-content:space-between;align-items:center;padding:12px;border-bottom:1px solid var(--border);gap:10px;flex-wrap:wrap;';
+      row.innerHTML = `
+        <div>
+          <strong>${item.home} vs ${item.away}</strong>${virtTag} <span class="league-pill">${item.league || 'League'}</span>
+          <div class="card-sub mono">1: ${item.o1} (${item.b1}) | X: ${item.oX} (${item.bX}) | 2: ${item.o2} (${item.b2})</div>
+        </div>
+        <div style="display:flex;align-items:center;gap:8px;">
+          <span class="badge-profit">${profitText}</span>
+          <button type="button" class="btn-secondary btn-small load-saved-btn">Load</button>
+        </div>
+      `;
+      row.querySelector('.load-saved-btn').addEventListener('click', () => {
+        activeMatchLabel = `${item.home} vs ${item.away}`;
+        activeLeagueLabel = item.league || '1X2 Market';
+        activeIsVirtual = Boolean(item.isVirtual);
+        activeBookies = { b1: item.b1 || 'Bookie 1', bX: item.bX || 'Bookie X', b2: item.b2 || 'Bookie 2' };
+        document.getElementById('calcTitle').textContent = `2. Calculator: ${activeMatchLabel}`;
+        document.getElementById('calcSubtitle').textContent = `${activeIsVirtual ? '[VIRTUAL] ' : ''}${activeLeagueLabel} • Saved Pick`;
+        document.getElementById('odd1').value = item.o1;
+        document.getElementById('oddX').value = item.oX;
+        document.getElementById('odd2').value = item.o2;
+        syncCalcBookieSelects();
+        calculateStakes();
+        showToast(`Loaded ${activeMatchLabel}`);
+      });
+      container.appendChild(row);
+    });
+  }
+
+  function loadDemoMatches() {
+    if (selectedBookmakers.length < 3) {
+      showToast('Select at least 3 bookmakers in "My Bookmakers" first.');
+      switchTab('bookies');
+      return;
+    }
+
+    const minTarget = parseFloat(document.getElementById('minProfitThreshold').value) || 1000;
+    document.getElementById('engineStatus').textContent = `Real Demo • ${selectedBookmakers.length} Bookies • Min ${fmtUGX(minTarget)}`;
+    document.getElementById('categoryFilterSelect').value = '__ALL__';
+
+    rawEventsFeed = [
+      {
+        home: 'Arsenal', away: 'Liverpool', league: 'Premier League (England)', isVirtual: false,
+        quotes: [
+          { bookie: '1xBet', o1: 3.20, oX: 3.40, o2: 2.95 },
+          { bookie: 'BetPawa', o1: 3.05, oX: 3.65, o2: 3.00 },
+          { bookie: 'Fortebet', o1: 3.00, oX: 3.50, o2: 3.15 },
+          { bookie: 'Gal Sport', o1: 3.12, oX: 3.55, o2: 3.10 },
+          { bookie: 'Bet365', o1: 3.18, oX: 3.60, o2: 3.12 },
+          { bookie: 'Pinnacle', o1: 3.22, oX: 3.68, o2: 3.16 }
+        ]
+      },
+      {
+        home: 'Vipers SC', away: 'KCCA FC', league: 'StarTimes Uganda Premier League', isVirtual: false,
+        quotes: [
+          { bookie: 'Gal Sport', o1: 4.25, oX: 3.70, o2: 2.05 },
+          { bookie: '1xBet', o1: 4.10, oX: 3.90, o2: 2.10 },
+          { bookie: 'Betway UG', o1: 4.00, oX: 3.75, o2: 2.15 },
+          { bookie: 'BetPawa', o1: 4.15, oX: 3.80, o2: 2.12 },
+          { bookie: 'Fortebet', o1: 4.05, oX: 3.85, o2: 2.14 }
+        ]
+      },
+      {
+        home: 'Real Madrid', away: 'Atletico Madrid', league: 'La Liga (Spain)', isVirtual: false,
+        quotes: [
+          { bookie: 'Pinnacle', o1: 2.45, oX: 3.65, o2: 3.35 },
+          { bookie: 'Bet365', o1: 2.38, oX: 3.80, o2: 3.40 },
+          { bookie: '1xBet', o1: 2.42, oX: 3.72, o2: 3.50 },
+          { bookie: 'BetPawa', o1: 2.40, oX: 3.75, o2: 3.42 },
+          { bookie: 'Fortebet', o1: 2.36, oX: 3.70, o2: 3.45 }
+        ]
+      }
+    ];
+
+    rebuildFeedFromRawEvents();
+    if (currentFeed.length > 0) selectMatch(0);
+    else renderMatchesTable();
+  }
+
+  function loadVirtualDemoMatches() {
+    if (selectedBookmakers.length < 3) {
+      showToast('Select at least 3 bookmakers in "My Bookmakers" first.');
+      switchTab('bookies');
+      return;
+    }
+
+    const minTarget = parseFloat(document.getElementById('minProfitThreshold').value) || 1000;
+    document.getElementById('engineStatus').textContent = `Virtual Demo • ${selectedBookmakers.length} Bookies • Min ${fmtUGX(minTarget)}`;
+    document.getElementById('categoryFilterSelect').value = 'virtual';
+
+    rawEventsFeed = [
+      {
+        home: 'Manchester Red (V)', away: 'Merseyside Blue (V)', league: 'Virtual Premier League — Matchday 18', isVirtual: true,
+        quotes: [
+          { bookie: 'BetPawa', o1: 3.25, oX: 3.40, o2: 2.95 },
+          { bookie: '1xBet', o1: 3.10, oX: 3.75, o2: 3.00 },
+          { bookie: 'Fortebet', o1: 3.05, oX: 3.50, o2: 3.18 },
+          { bookie: 'Gal Sport', o1: 3.15, oX: 3.60, o2: 3.12 },
+          { bookie: 'Betway UG', o1: 3.18, oX: 3.65, o2: 3.10 },
+          { bookie: 'Bet365', o1: 3.22, oX: 3.70, o2: 3.15 }
+        ]
+      },
+      {
+        home: 'Madrid White (V)', away: 'Munich Red (V)', league: 'Virtual Champions Cup — Group A', isVirtual: true,
+        quotes: [
+          { bookie: '1xBet', o1: 2.85, oX: 3.55, o2: 3.20 },
+          { bookie: 'Gal Sport', o1: 2.75, oX: 3.80, o2: 3.25 },
+          { bookie: 'Betway UG', o1: 2.70, oX: 3.60, o2: 3.45 },
+          { bookie: 'BetPawa', o1: 2.80, oX: 3.70, o2: 3.30 },
+          { bookie: 'Fortebet', o1: 2.78, oX: 3.65, o2: 3.35 }
+        ]
+      },
+      {
+        home: 'Milan Black (V)', away: 'Turin Zebras (V)', league: 'Virtual Euro League — Round 9', isVirtual: true,
+        quotes: [
+          { bookie: 'Fortebet', o1: 3.40, oX: 3.35, o2: 2.85 },
+          { bookie: 'BetPawa', o1: 3.25, oX: 3.65, o2: 2.90 },
+          { bookie: '1xBet', o1: 3.30, oX: 3.50, o2: 3.10 },
+          { bookie: '22Bet', o1: 3.35, oX: 3.60, o2: 3.05 },
+          { bookie: 'Pinnacle', o1: 3.38, oX: 3.62, o2: 3.08 }
+        ]
+      }
+    ];
+
+    rebuildFeedFromRawEvents();
+    if (currentFeed.length > 0) selectMatch(0);
+    else renderMatchesTable();
+  }
+
+  function parseApiEventsToRaw(events, fallbackLeague) {
+    return (events || []).map(event => {
+      const quotes = [];
+      (event.bookmakers || []).forEach(bookie => {
+        const h2h = (bookie.markets || []).find(m => m.key === 'h2h');
+        if (!h2h) return;
+        const providerName = bookie.title || bookie.key || 'Bookmaker';
+        let o1 = 0, oX = 0, o2 = 0;
+        h2h.outcomes.forEach(out => {
+          if (out.name === event.home_team) o1 = out.price;
+          else if (out.name === event.away_team) o2 = out.price;
+          else if (out.name.toLowerCase() === 'draw') oX = out.price;
+        });
+        if (o1 > 1 && oX > 1 && o2 > 1) {
+          quotes.push({ bookie: providerName, o1, oX, o2 });
+        }
+      });
+      return {
+        home: event.home_team,
+        away: event.away_team,
+        league: event.sport_title || fallbackLeague || 'Global League',
+        isVirtual: false,
+        quotes
+      };
+    });
+  }
+
+  async function fetchAllLeaguesCatalog() {
+    const apiKey = document.getElementById('apiKey').value.trim();
+    if (!apiKey) {
+      showToast('Enter an API Key first to load leagues.');
+      return;
+    }
+    document.getElementById('engineStatus').textContent = 'Loading All Leagues...';
+    try {
+      const res = await fetch(`https://api.the-odds-api.com/v4/sports/?apiKey=${encodeURIComponent(apiKey)}`);
+      if (!res.ok) throw new Error(`HTTP ${res.status}`);
+      const sports = await res.json();
+      availableSportsCatalog = Array.isArray(sports) ? sports.filter(s => s.active) : [];
+
+      const presetSelect = document.getElementById('leaguePreset');
+      [...presetSelect.options].forEach(opt => { if (opt.dataset.dynamic === '1') opt.remove(); });
+
+      availableSportsCatalog.forEach(sp => {
+        const opt = document.createElement('option');
+        opt.value = sp.key;
+        opt.dataset.dynamic = '1';
+        opt.textContent = `${sp.group || 'League'} — ${sp.title} (${sp.key})`;
+        presetSelect.appendChild(opt);
+      });
+
+      document.getElementById('loadedLeaguesInfo').textContent = `${availableSportsCatalog.length} Active Leagues`;
+      document.getElementById('engineStatus').textContent = `Catalog Ready • ${availableSportsCatalog.length} Leagues`;
+      showToast(`Loaded ${availableSportsCatalog.length} active leagues.`);
+    } catch (err) {
+      document.getElementById('engineStatus').textContent = 'League List Error';
+      showToast('Error: ' + err.message);
+    }
+  }
+
+  async function fetchSingleLeagueRaw(sportKey, apiKey, regions, rawUrl) {
+    const endpoint = rawUrl
+      .replace('{sport}', encodeURIComponent(sportKey))
+      .replace('{regions}', encodeURIComponent(regions))
+      .replace('{key}', encodeURIComponent(apiKey));
+    const response = await fetch(endpoint);
+    if (!response.ok) throw new Error(`${sportKey}: HTTP ${response.status}`);
+    const data = await response.json();
+    return parseApiEventsToRaw(data, sportKey);
+  }
+
+  async function fetchFromApi() {
+    if (selectedBookmakers.length < 3) {
+      showToast('Select at least 3 bookmakers in "My Bookmakers" first.');
+      switchTab('bookies');
+      return;
+    }
+
+    const sportInput = document.getElementById('sportKey').value.trim() || 'upcoming';
+    if (sportInput === 'VIRTUAL_GAMES_MODE') {
+      loadVirtualDemoMatches();
+      return;
+    }
+
+    const apiKey = document.getElementById('apiKey').value.trim();
+    const regions = document.getElementById('regionsInput').value.trim() || 'uk,eu,us,au';
+    const rawUrl = document.getElementById('apiUrl').value.trim();
+    const maxLeagues = Math.max(1, Math.min(50, parseInt(document.getElementById('maxLeaguesScan').value, 10) || 12));
+
+    if (!apiKey) {
+      showToast('Enter an API Key or tap "Run Real Demo" / "Run Virtual Demo".');
+      return;
+    }
+
+    document.getElementById('engineStatus').textContent = 'Scanning Leagues...';
+    document.getElementById('categoryFilterSelect').value = '__ALL__';
+
+    try {
+      if (sportInput === 'ALL_ACTIVE_SOCCER' || sportInput === 'ALL_ACTIVE_SPORTS') {
+        if (!availableSportsCatalog.length) {
+          const catRes = await fetch(`https://api.the-odds-api.com/v4/sports/?apiKey=${encodeURIComponent(apiKey)}`);
+          if (!catRes.ok) throw new Error(`HTTP ${catRes.status}`);
+          const allSports = await catRes.json();
+          availableSportsCatalog = (allSports || []).filter(s => s.active);
+        }
+
+        const filteredSports = availableSportsCatalog
+          .filter(s => sportInput === 'ALL_ACTIVE_SOCCER' ? (s.key.startsWith('soccer_') || (s.group || '').toLowerCase().includes('soccer')) : true)
+          .slice(0, maxLeagues);
+
+        const combinedRaw = [];
+        for (let i = 0; i < filteredSports.length; i++) {
+          const sp = filteredSports[i];
+          document.getElementById('engineStatus').textContent = `Scanning ${i + 1}/${filteredSports.length}: ${sp.title}...`;
+          try {
+            const items = await fetchSingleLeagueRaw(sp.key, apiKey, regions, rawUrl);
+            items.forEach(item => { if (!item.league || item.league === sp.key) item.league = sp.title; });
+            combinedRaw.push(...items);
+          } catch (_) {}
+        }
+
+        rawEventsFeed = combinedRaw;
+        rebuildFeedFromRawEvents();
+        document.getElementById('engineStatus').textContent = `Multi-League Scan • ${currentFeed.length} Matches`;
+        showToast(`Scanned ${filteredSports.length} leagues.`);
+      } else {
+        rawEventsFeed = await fetchSingleLeagueRaw(sportInput, apiKey, regions, rawUrl);
+        rebuildFeedFromRawEvents();
+        document.getElementById('engineStatus').textContent = `Live API • ${currentFeed.length} Matches`;
+        showToast(`Scanned ${currentFeed.length} live matches.`);
+      }
+    } catch (err) {
+      document.getElementById('engineStatus').textContent = 'API Error';
+      showToast('API Error: ' + err.message);
+    }
+  }
+
+  function bindEvents() {
+    document.querySelectorAll('#navTabs .tab-btn').forEach(btn => {
+      btn.addEventListener('click', () => switchTab(btn.dataset.tab));
+    });
+
+    document.getElementById('btnSaveApiKey').addEventListener('click', saveApiKey);
+    document.getElementById('btnToggleApiKey').addEventListener('click', toggleApiKeyVisibility);
+    document.getElementById('btnClearApiKey').addEventListener('click', clearApiKey);
+    document.getElementById('apiKey').addEventListener('keydown', e => {
+      if (e.key === 'Enter') { e.preventDefault(); saveApiKey(); }
+    });
+
+    document.querySelectorAll('[data-bkpreset]').forEach(btn => {
+      btn.addEventListener('click', () => applyBookiePreset(btn.dataset.bkpreset));
+    });
+
+    document.getElementById('btnAddBookie').addEventListener('click', addCustomBookmaker);
+    document.getElementById('newBookieInput').addEventListener('keydown', e => {
+      if (e.key === 'Enter') { e.preventDefault(); addCustomBookmaker(); }
+    });
+
+    document.getElementById('leaguePreset').addEventListener('change', applyLeaguePreset);
+    document.getElementById('btnScanLive').addEventListener('click', fetchFromApi);
+    document.getElementById('btnFetchLeagues').addEventListener('click', fetchAllLeaguesCatalog);
+    document.getElementById('btnDemoScan').addEventListener('click', loadDemoMatches);
+    document.getElementById('btnVirtualDemo').addEventListener('click', loadVirtualDemoMatches);
+    document.getElementById('btnAddCustomMatch').addEventListener('click', addCustomMatch);
+
+    document.getElementById('customMatchType').addEventListener('change', e => {
+      const leagueInput = document.getElementById('customLeague');
+      if (e.target.value === 'virtual' && leagueInput.value === 'Global / Custom League') {
+        leagueInput.value = 'Virtual Football League';
+      } else if (e.target.value === 'real' && leagueInput.value === 'Virtual Football League') {
+        leagueInput.value = 'Global / Custom League';
+      }
+    });
+
+    document.getElementById('btnClearSaved').addEventListener('click', () => {
+      savedPicks = [];
+      saveJSON('apexArbSaved', savedPicks);
+      updateSavedBadge();
+      renderSavedPicks();
+    });
+
+    document.getElementById('btnSaveCalc').addEventListener('click', saveCurrentCalc);
+
+    document.getElementById('moneySlider').addEventListener('input', e => {
+      document.getElementById('calcMoney').value = e.target.value;
+      calculateStakes();
+    });
+
+    document.getElementById('calcMoney').addEventListener('input', e => {
+      const val = parseFloat(e.target.value) || 0;
+      if (val <= 500000) document.getElementById('moneySlider').value = val;
+      calculateStakes();
+    });
+
+    document.querySelectorAll('#amountChips .chip').forEach(ch => {
+      ch.addEventListener('click', () => {
+        const amt = parseFloat(ch.dataset.amt) || 25000;
+        document.getElementById('calcMoney').value = amt;
+        if (amt <= 500000) document.getElementById('moneySlider').value = amt;
+        calculateStakes();
+      });
+    });
+
+    ['odd1', 'oddX', 'odd2'].forEach(id => {
+      document.getElementById(id).addEventListener('input', calculateStakes);
+    });
+
+    ['testBankroll', 'minProfitThreshold'].forEach(id => {
+      document.getElementById(id).addEventListener('input', () => {
+        const minTarget = parseFloat(document.getElementById('minProfitThreshold').value) || 1000;
+        document.getElementById('engineStatus').textContent = `Active • Min Profit: ${fmtUGX(minTarget)}`;
+        calculateStakes();
+        if (currentFeed.length) renderMatchesTable();
+      });
+    });
+
+    document.querySelectorAll('.stake-box[data-sim]').forEach(box => {
+      box.addEventListener('click', () => selectSimulatedOutcome(box.dataset.sim));
+    });
+
+    document.getElementById('calcBookieSelect1').addEventListener('change', e => { activeBookies.b1 = e.target.value; calculateStakes(); });
+    document.getElementById('calcBookieSelectX').addEventListener('change', e => { activeBookies.bX = e.target.value; calculateStakes(); });
+    document.getElementById('calcBookieSelect2').addEventListener('change', e => { activeBookies.b2 = e.target.value; calculateStakes(); });
+
+    document.getElementById('categoryFilterSelect').addEventListener('change', renderMatchesTable);
+    document.getElementById('leagueFilterSelect').addEventListener('change', renderMatchesTable);
+    document.getElementById('matchSearchInput').addEventListener('input', renderMatchesTable);
+  }
+
+  bindEvents();
+  loadSavedApiKey();
+  renderBookmakers();
+  updateSavedBadge();
+  calculateStakes();
+})();
+</script>
+</body>
+</html>
